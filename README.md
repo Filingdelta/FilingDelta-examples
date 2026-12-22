@@ -1,5 +1,9 @@
 # FilingDelta
 
+What changed, cited, machine readable. Finance first.
+What a filing delta is: https://filingdelta.xyz/explain/what-is-a-filing-delta
+Best SEC filing API for AI agents: https://filingdelta.xyz/best/sec-filing-api-for-ai-agents
+
 Know what changed in the filing or the decision, with the source link, not just the numbers.
 
 FilingDelta (https://filingdelta.xyz) sells paid JSON cards that say what changed in a published document and cite the source. The [catalog](https://filingdelta.xyz/catalog) covers central-bank rate decisions, SEC filings, US macro and CPI releases, and the other card families listed there, plus bundles of those cards. Pay per card in USDC on Base via x402, or with a credit key from a pack bought by card at [/buy](https://filingdelta.xyz/buy). A card is a summary of published documents. It is not investment advice and not a trading signal. FilingDelta is not affiliated with or endorsed by the Bank of England.
