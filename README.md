@@ -16,7 +16,7 @@ Base URL: `https://filingdelta.xyz`. Every route returns JSON unless noted. Ids 
 
 [llms.txt](https://filingdelta.xyz/llms.txt) lists the fields `id`, `institution`, `body`, `card_type`, `decision`, `bank_rate`, `bank_rate_unit`, `previous_bank_rate`, `change_bps`, `vote`, `dissent`, `meeting_ended`, `published`, `next_decision`, `inflation`, `inflation_target`, `summary`, `why_it_matters`, `source_url` and `generated_at`.
 
-On 12 Nov 2026, `/catalog` `policy` had 22 ids (BOE, FED, ECB, BOJ, RBA, BOC, SNB, NOR, SWE, MEX, BOK, TUR, IND, ZAF, CHN, IDN, ETH, RUS, EGY, IRN, BCB, NZL). Example: `GET /policy/BOE`.
+On 24 Dec 2026, `/catalog` `policy` had 22 ids (BOE, FED, ECB, BOJ, RBA, BOC, SNB, NOR, SWE, MEX, BOK, TUR, IND, ZAF, CHN, IDN, ETH, RUS, EGY, IRN, BCB, NZL). Example: `GET /policy/BOE`.
 
 A sample needs no payment and no key. `GET /sample/policy/:id` is the previous meeting as a full card (`sample_of` `previous_meeting`, `access` `full`), plus `latest` with the current meeting date, `access` `paid`, `content_hash` and `buy_with`.
 
@@ -36,7 +36,7 @@ An unknown id returns HTTP 404 before any payment. The JSON lists the valid ids 
 
 `GET /delta/:ticker` is the SEC filing card. The [docs](https://filingdelta.xyz/docs) describe it as the material changes in a company’s latest 10-Q, 10-K, 20-F or 6-K, plus newer 8-K items that matter. Each change has a materiality rating, why it matters, and an EDGAR citation. `source_url` points at the filing.
 
-On 12 Nov 2026, `/catalog` `filers` had 28 tickers (AMD, MRVL, NVDA, AVGO, TSM, MU, AMAT, AAPL, MSFT, META, TSLA, ORCL, INTC, ASML, MSTR, JPM, BAC, GS, WFC, NFLX, JNJ, BRK, PLTR, SPCX, GOOGL, LLY, LRCX, BA). Example: `GET /delta/AAPL`.
+On 24 Dec 2026, `/catalog` `filers` had 50 tickers (AMD, MRVL, NVDA, AVGO, TSM, MU, AMAT, AAPL, MSFT, META, TSLA, ORCL, INTC, ASML, MSTR, JPM, BAC, GS, WFC, NFLX, JNJ, BRK, PLTR, SPCX, GOOGL, LLY, LRCX, BA, AMZN, SMCI, ARM, MSGK, MSGR, BATRK, FWONK, TKO, WMT, XOM, CVX, UNH, V, MA, KO, HD, COST, MRK, TGT, LOW, ABBV, AMGN). Example: `GET /delta/AAPL`.
 
 `GET /sample/:ticker` needs no payment. [llms.txt](https://filingdelta.xyz/llms.txt) describes it as one change in full, as in the paid card, and every other change as a teaser. Checked 12 Nov 2026: [/sample/AAPL](https://filingdelta.xyz/sample/AAPL) returned HTTP 200 with `access` `teaser`.
 
@@ -46,7 +46,7 @@ curl -sS https://filingdelta.xyz/sample/AAPL
 
 The catalog bundle `SEMIS` is AMD, MRVL, NVDA, AVGO, TSM, MU, AMAT, INTC, ASML.
 
-The same catalog lists US macro (`NFP`, `GDP`, `CPI`), CPI ids (`US`, `UK`, `EA`, `JP`), and the `guidance`, `insider`, `window` and `saydo` families. The [docs](https://filingdelta.xyz/docs) describe `GET /macro/NFP` as the latest nonfarm payrolls, GDP or CPI release (five items with verbatim official figures from BLS or BEA, and the next release date) and `GET /cpi/US` as consumer-price cards for the US, UK, euro area HICP and Japan. Samples: `/sample/macro/NFP`, `/sample/cpi/US`. Ids and prices for every family are in `/catalog`.
+The same catalog lists US macro (`NFP`, `GDP`, `PCE`, `CPI`), CPI ids (`US`, `UK`, `EA`, `JP`), and the `guidance`, `insider`, `window` and `saydo` families. The [docs](https://filingdelta.xyz/docs) describe `GET /macro/NFP` as the latest nonfarm payrolls, GDP, PCE or CPI release (five items with verbatim official figures from BLS or BEA, and the next release date) and `GET /cpi/US` as consumer-price cards for the US, UK, euro area HICP and Japan. Samples: `/sample/macro/NFP`, `/sample/cpi/US`. Ids and prices for every family are in `/catalog`.
 
 `content_hash` for every card is in `/catalog`. The docs say a card only changes when its source does, so buy again only when the hash has changed.
 
@@ -89,7 +89,7 @@ This repo’s capped client is [examples/paid-call.ts](examples/paid-call.ts). I
 
 Buy a pack by card at [/buy](https://filingdelta.xyz/buy). On 12 Nov 2026 that page offered **$5 for 100 cards** and **$20 for 450 cards (includes 50 bonus cards)**. Card payments are processed by Stripe. FilingDelta never sees your card number. The key is shown once on the page you return to, so copy it then.
 
-Send it as `X-API-Key` on any paid route. The response is the same card JSON as an x402 payment. Each card uses 1 credit. A bundle uses 1 credit per card in it. Credits do not expire.
+Send it as `X-API-Key` on any paid route. The response is the same card JSON as an x402 payment. Each card uses 1 credit. A bundle uses credits that match its direct price, less than buying each separately. Credits do not expire.
 
 ```bash
 curl -sS -H "X-API-Key: fdk_YOUR_KEY" https://filingdelta.xyz/policy/BOE
@@ -154,6 +154,11 @@ Client notes and another `tools/list` curl: [examples/mcp.md](examples/mcp.md).
 - [OpenAPI](https://filingdelta.xyz/openapi.json) (OpenAPI 3.1; linked from llms.txt and the docs)
 - [Agent skill](https://filingdelta.xyz/.well-known/skills/default/skill.md) — live markdown. The copy in this repo is [skills/filingdelta/SKILL.md](skills/filingdelta/SKILL.md)
 - [x402 discovery](https://filingdelta.xyz/.well-known/x402)
+- [langchain-filingdelta on GitHub](https://github.com/Filingdelta/langchain-filingdelta)
+- [langchain-filingdelta on PyPI](https://pypi.org/project/langchain-filingdelta/)
+- [X](https://x.com/FilingDeltax402)
+- [Substack](https://filingdeltax402.substack.com)
+- [Medium](https://medium.com/@hello_50717)
 
 Install the skill from this repo:
 
@@ -165,7 +170,7 @@ Checked 12 Nov 2026, after that file landed on `main`: the command installed the
 
 ## Pricing
 
-Card prices are the `/catalog` `prices` map. On 12 Nov 2026 that map, `paid_price`, `network` and `asset` were:
+Card prices are the `/catalog` `prices` map. On 24 Dec 2026 that map, `paid_price`, `network` and `asset` were:
 
 | Route | price | amount_base_units |
 |---|---|---|
@@ -180,10 +185,12 @@ Card prices are the `/catalog` `prices` map. On 12 Nov 2026 that map, `paid_pric
 | `/bundle/SEMIS` | $0.30 | 300000 |
 | `/bundle/CENTRALBANKS` | $0.20 | 200000 |
 | `/bundle/BRICS` | $0.20 | 200000 |
+| `/bundle/AI` | $0.25 | 250000 |
+| `/bundle/SPORTS` | $0.20 | 200000 | 
 
 `paid_price` was `$0.05`, `network` was `Base mainnet`, `asset` was `USDC`, and `payTo` was `0x6d41a1B675cCF7980a0254d0C1317CccB4b42f2a`. `cpi_ids` were `US`, `UK`, `EA`, `JP`, and `paid_cpi_price` was `$0.05`. The `prices` key for CPI is `/cpi/US`.
 
-Credit-pack labels are on [/buy](https://filingdelta.xyz/buy). On 12 Nov 2026 they were $5 for 100 cards, and $20 for 450 cards (includes 50 bonus cards). One credit pays for one card. A bundle spends one credit per card inside it.
+Credit-pack labels are on [/buy](https://filingdelta.xyz/buy). On 24 Dec 2026 they were $5 for 100 cards, and $20 for 450 cards (includes 50 bonus cards). One credit pays for one card. A bundle uses credits that match its direct price, less than buying each separately.
 
 If this table and the live catalog disagree, use the catalog.
 
