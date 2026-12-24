@@ -2,7 +2,7 @@
 
 Suggestions for the GitHub **About** section of this repository. This file does not change any GitHub settings. The owner applies the description and topics in the repository settings.
 
-Checked against the live catalog on 5 Nov 2026: `filers` has 28 SEC-filing tickers (the list includes TSM and ASML), and `paid_price` / `prices["/delta/:ticker"].price` is `$0.05`. Wording below follows https://filingdelta.xyz/llms.txt and https://filingdelta.xyz/catalog.
+Checked against the live catalog on 24 Dec 2026: `filers` has 50 SEC-filing tickers (the list includes TSM and ASML), and `paid_price` / `prices["/delta/:ticker"].price` is `$0.05`. Wording below follows https://filingdelta.xyz/llms.txt and https://filingdelta.xyz/catalog.
 
 ## Description
 
